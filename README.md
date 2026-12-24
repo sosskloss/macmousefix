@@ -12,7 +12,7 @@ After a resolution change, this mod releases the cursor and confines it again a 
 
 ## Requirements
 
-- Minecraft 26.3
+- Minecraft 26.3 or 26.4.1 recommended (tested). Other versions are not blocked, but untested.
 - Fabric Loader 0.19.0 or newer
 - macOS (does nothing on Windows and Linux)
 

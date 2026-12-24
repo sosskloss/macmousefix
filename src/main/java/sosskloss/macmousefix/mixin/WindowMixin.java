@@ -1,6 +1,5 @@
 package sosskloss.macmousefix.mixin;
 
-import com.mojang.blaze3d.platform.MacosUtil;
 import com.mojang.blaze3d.platform.Window;
 import org.lwjgl.sdl.SDLVideo;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,6 +22,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(Window.class)
 public abstract class WindowMixin {
+    /** Checked without Minecraft classes, so the mod stays harmless in untested Minecraft versions. */
+    @Unique
+    private static final boolean macmousefix$IS_MACOS = System.getProperty("os.name", "").startsWith("Mac");
+
     /**
      * Times after the change in milliseconds, alternating between release and confine. Two rounds, in
      * case the transition to fullscreen has not finished by the first one.
@@ -44,7 +47,7 @@ public abstract class WindowMixin {
 
     @Inject(method = {"setMode", "onResize"}, at = @At("RETURN"), require = 0)
     private void macmousefix$changed(CallbackInfo ci) {
-        if (MacosUtil.IS_MACOS) {
+        if (macmousefix$IS_MACOS) {
             macmousefix$last = System.nanoTime();
             macmousefix$step = 0;
         }
