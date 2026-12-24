@@ -1,0 +1,9 @@
+{
+  "required": false,
+  "package": "sosskloss.macmousefix.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["WindowMixin"],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
